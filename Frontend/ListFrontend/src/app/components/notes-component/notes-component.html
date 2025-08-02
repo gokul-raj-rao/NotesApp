@@ -1,0 +1,25 @@
+
+<div class="min-h-screen p-10 bg-gray-100">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold mb-6">📝 Notes</h1>
+    <div class="bg-white p-6 rounded-2xl shadow mb-6">
+      <input class="w-full p-3 mb-4 border rounded-xl" [(ngModel)]="newNote.title" placeholder="Title"><br><br>
+      <textarea class="w-full p-3 mb-4 border rounded-xl" rows="5" [(ngModel)]="newNote.content" placeholder="Your note..."></textarea>
+      <button (click)="saveNote()" class="bg-blue-600 text-white px-4 py-2 rounded-xl hover:bg-blue-700">
+        {{ newNote.id ? 'Update Note' : 'Add Note' }}
+      </button>
+    </div>
+
+    <div class="grid gap-4 md:grid-cols-2">
+      <div *ngFor="let note of notes" class="bg-white p-4 rounded-2xl shadow">
+        <h2 class="text-xl font-semibold">{{ note.title }}</h2>
+        <p class="text-gray-700 my-2">{{ note.content }}</p>
+        <div class="text-sm text-gray-500 mb-2">Created: {{ note.created_at | date:'short' }}</div>
+        <div class="flex gap-2">
+          <button (click)="editNote(note)" class="px-3 py-1 bg-yellow-400 rounded-xl text-sm">Edit</button>
+          <button (click)="deleteNote(note.id!)" class="px-3 py-1 bg-red-500 text-white rounded-xl text-sm">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
